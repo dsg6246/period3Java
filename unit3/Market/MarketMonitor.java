@@ -1,0 +1,44 @@
+
+
+public class MarketMonitor {
+    private double currentPrice;
+    private double tickChange;
+    private double highestPrice;
+    private double lowestPrice;
+    private int totalTicks;
+    private double priceSum;
+
+    public MarketMonitor(){
+        currentPrice=0;
+        tickChange=0;
+        highestPrice=0;
+        lowestPrice=0;
+        totalTicks=0;
+        priceSum=0;
+    }
+    public void processTick(String line){
+
+    }
+    public double getCurrentPrice(){
+        return 0.0;
+    }
+    public double getHighestPrice(){
+        return 0.0;
+    }
+    
+    public double getLowestPrice(){
+        return 0.0;
+    }
+    public int getTotalTicks(){
+        return 0;
+    }
+    public double getAveragePrice(){
+        return priceSum/totalTicks;
+    }
+
+    public String toString()
+    {
+        return String.format("Tick %d | Price: $%,.2f (%+.2f) | High: $%,.2f | Low: $%,.2f | Avg: $%,.2f",
+                totalTicks, currentPrice, tickChange, highestPrice, lowestPrice, getAveragePrice());
+    }
+}
