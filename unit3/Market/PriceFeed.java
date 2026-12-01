@@ -16,6 +16,7 @@ import java.util.Scanner;
  */
 public class PriceFeed
 {
+    // Set in .vscode/launch.json (gitignored) so the key never gets pushed to GitHub
     private static final String API_KEY = System.getenv("API_KEY");
     private static final int POLL_MS = 2000;   // one request every 2 seconds (free limit: 60 per minute per key)
 
@@ -27,7 +28,11 @@ public class PriceFeed
     {
         this.symbol = symbol.toUpperCase();
         first = true;
-        System.out.println("Key: " + API_KEY);
+        if (API_KEY == null || API_KEY.isBlank())
+        {
+            throw new IllegalStateException("API_KEY not set. Run with the \"PriceFeed\" config "
+                + "from .vscode/launch.json (Run and Debug panel, or F5).");
+        }
     }
 
   
