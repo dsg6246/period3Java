@@ -11,12 +11,36 @@ public MarketMonitor(){
 
 }
 public double getAveragePrice(){
+    if(totalTicks==0){
+        return 0;
+    }
     return priceSum/totalTicks;
 }
 
-public void processTick(double price){
+ public void processTick(double price)
+    { 
+        totalTicks++;
+        // if(totalTicks==1){
+        //     tickChange=0;
+        //     highestPrice=price;
+        //     lowestPrice=price;
+        // }else{
+        //     tickChange=price-currentPrice;
+        //     if(price>highestPrice){
+        //         highestPrice=price;
+        //     }
+        //     if(price<lowestPrice){
+        //         lowestPrice=price;
+        //     }
 
-}
+        // }
+        // currentPrice=price;
+        // priceSum+=price;
+
+       
+       
+    }
+
 
 
     public String toString()
