@@ -20,22 +20,22 @@ public double getAveragePrice(){
  public void processTick(double price)
     { 
         totalTicks++;
-        // if(totalTicks==1){
-        //     tickChange=0;
-        //     highestPrice=price;
-        //     lowestPrice=price;
-        // }else{
-        //     tickChange=price-currentPrice;
-        //     if(price>highestPrice){
-        //         highestPrice=price;
-        //     }
-        //     if(price<lowestPrice){
-        //         lowestPrice=price;
-        //     }
+        if(totalTicks==1){
+            tickChange=0;
+            highestPrice=price;
+            lowestPrice=price;
+        }else{
+            tickChange=price-currentPrice;
+            if(price>highestPrice){
+                highestPrice=price;
+            }
+            if(price<lowestPrice){
+                lowestPrice=price;
+            }
 
-        // }
-        // currentPrice=price;
-        // priceSum+=price;
+        }
+        currentPrice=price;
+        priceSum+=price;
 
        
        
