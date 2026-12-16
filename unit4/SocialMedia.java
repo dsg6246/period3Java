@@ -27,14 +27,20 @@ public class SocialMedia {
             }
         }
         return list;
-    }
-    public static void main(String[] args) {
+    }    public static void main(String[] args) {
         
         SocialMedia s1=new SocialMedia("sample1.txt");
-        System.out.println(s1.postsWithLength(10));
+        SocialMedia s2=new SocialMedia("sample2.txt");
+        System.out.println("=== TESTING SAMPLE1.TXT ===");
+        System.out.println(s1.postsWithLength(50));
+        System.out.println(s1.postsWithLength(70));
+        System.out.println("=== TESTING SAMPLE2.TXT ===");
+        System.out.println(s2.postsWithLength(80));
+        System.out.println(s2.postsWithHashtag("#Marvel"));
         
     }
 }
+
 /*
 SocialMedia
 __________________________
