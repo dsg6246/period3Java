@@ -19,25 +19,32 @@ public class SocialMedia {
         // }
         return ans;
     }
+    public String toString(){
+        return "Social Media";
+    }
     public ArrayList<String> postsWithHashtag(String hashtag){
         ArrayList<String> list=new ArrayList<>();
         for(String p:posts){
-            if(p.indexOf(hashtag)!=-1){
+            if(p.contains(hashtag)){
                 list.add(p);
             }
         }
         return list;
-    }    public static void main(String[] args) {
+    }   public static void main(String[] args) {
         
         SocialMedia s1=new SocialMedia("sample1.txt");
         SocialMedia s2=new SocialMedia("sample2.txt");
         System.out.println("=== TESTING SAMPLE1.TXT ===");
         System.out.println(s1.postsWithLength(50));
         System.out.println(s1.postsWithLength(70));
+        System.out.println(s1.postsWithHashtag("#Java"));
         System.out.println("=== TESTING SAMPLE2.TXT ===");
         System.out.println(s2.postsWithLength(80));
         System.out.println(s2.postsWithHashtag("#Marvel"));
-        
+        System.out.println(s2.postsWithHashtag("#Endgame"));
+        System.out.println(s1);
+        System.out.println(s2);
+
     }
 }
 
